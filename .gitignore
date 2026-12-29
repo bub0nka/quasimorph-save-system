@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+
+# Machine-specific paths
+Directory.Build.local.props
+
+# Personal notes
+NOTES.md
+
+# Game code is copyrighted: never commit decompiled sources
+decompiled/

@@ -1,0 +1,45 @@
+"workshopitem"
+{
+	"appid"		"2059170"
+	"publishedfileid"		"3865870157"
+	"contentfolder"		"{ContentDir}"
+	"previewfile"		"{PreviewFile}"
+	"visibility"		"2"
+	"title"		"Save System - Quicksave, Named Saves, Autosaves"
+	"description"		"Save and load when you choose: quicksave, quickload, any number of named saves, and autosaves.
+
+[b]Disclaimer:[/b] I am an experienced software developer, but new to Unity and modding. This entire project is vibecoded, with me only doing the design and testing. Feel free to report any issues with the current implementation here in the comments or on [url=https://github.com/bub0nka/quasimorph-save-system/issues]GitHub[/url].
+
+Back up your save folder before using this mod. Developed with game version 1.1.625s. Translated in English and Russian.
+
+[h1]Features[/h1]
+[list]
+[*] [b]Quicksave (F5) and quickload (F9).[/b] The last 5 quicksaves are kept by default, configurable from 1 to 20.
+[*] [b]Autosaves before missions.[/b] Optionally also before station visits, space travel and Bramfatura jumps. The last 5 are kept by default, also configurable from 1 to 20.
+[*] [b]Save game and Load game in the pause menu.[/b] Create, overwrite, load and delete named saves of the current campaign.
+[*] [b]A Save system rule in the campaign difficulty.[/b] On for Normal, off for Hard and Unfair. You can change it when starting a new campaign. There is also an override in settings for existing campaigns and dirty little cheaters.
+[*] [b]Settings in Options > Saves.[/b] Choose how many quicksaves and autosaves to keep, which events make an autosave, and whether saves are compressed.
+[/list]
+
+You can save and load on your turn in a dungeon, or in space when not travelling.
+
+[h1]Keys[/h1]
+Change them in Options > Keybindings, from the main menu or the pause menu. They are at the bottom of the list. Combinations and controller buttons work too.
+
+[h1]Good to know[/h1]
+[list]
+[*] Deleting a campaign in the main menu also deletes all saves this mod made for it.
+[*] After a game over, when the campaign ends for good and the game deletes it, your saves are kept. To go back to one, start a new campaign in the same slot and load the save from the pause menu. 
+[*] The bestiary and achievements are shared by all campaigns and are not restored by loading.
+[*] Your saves are kept if you unsubscribe.
+[/list]
+
+[h1]Non-Steam copies[/h1]
+Download the mod from [url=https://github.com/bub0nka/quasimorph-save-system/releases]GitHub releases[/url] and follow the [url=https://github.com/bub0nka/quasimorph-save-system#install-without-steam]install instructions[/url].
+
+[h1]Using the code[/h1]
+You can use any code from this mod, and create copies or forks of it, without asking for permission, as long as you credit it.
+
+[h1]Credits[/h1]
+Quasimorph is developed by Magnum Scriptum Ltd. All rights to the game belong to its respective owners. Thanks to the team for the great game and for its mod support!"
+}

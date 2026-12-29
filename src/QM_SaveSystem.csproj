@@ -1,0 +1,83 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Version>0.5.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Allows building for .NET Framework on Linux. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony" HintPath="$(ManagedDir)/0Harmony.dll" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(ManagedDir)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(ManagedDir)/Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="SimpleJSON" HintPath="$(ManagedDir)/SimpleJSON.dll" Private="false" />
+    <Reference Include="Unity.TextMeshPro" HintPath="$(ManagedDir)/Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(ManagedDir)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(ManagedDir)/UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(ManagedDir)/UnityEngine.UI.dll" Private="false" />
+    <Reference Include="UnityEngine.UIModule" HintPath="$(ManagedDir)/UnityEngine.UIModule.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CheckGamePaths" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(ManagedDir)/Assembly-CSharp.dll')" Text="Game assemblies not found in '$(ManagedDir)'. Set GameDir in Directory.Build.local.props, see README.md." />
+  </Target>
+
+  <Target Name="CollectModFiles" DependsOnTargets="Build">
+    <ItemGroup>
+      <ModFile Include="$(TargetPath);$(MSBuildProjectDirectory)/modmanifest.json" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="Deploy" DependsOnTargets="CollectModFiles">
+    <Error Condition="'$(PersistentDataDir)' == '' or !Exists('$(PersistentDataDir)')" Text="Game data folder '$(PersistentDataDir)' not found. Set PersistentDataDir in Directory.Build.local.props, see README.md." />
+    <PropertyGroup>
+      <ModDeployDir>$(PersistentDataDir)/LocalUserPresets/$(MSBuildProjectName)</ModDeployDir>
+    </PropertyGroup>
+    <Copy SourceFiles="@(ModFile)" DestinationFolder="$(ModDeployDir)" />
+    <Message Importance="high" Text="Deployed to $(ModDeployDir)" />
+  </Target>
+
+  <!-- Zips the mod inside a folder of its name, to be extracted into LocalUserPresets/. -->
+  <Target Name="Package" DependsOnTargets="CollectModFiles">
+    <PropertyGroup>
+      <PackageDir Condition="'$(PackageDir)' == ''">$(MSBuildProjectDirectory)/bin</PackageDir>
+      <PackageFile>$(PackageDir)/$(MSBuildProjectName)-$(Version).zip</PackageFile>
+      <PackageStagingDir>$(MSBuildProjectDirectory)/$(IntermediateOutputPath)package</PackageStagingDir>
+    </PropertyGroup>
+    <RemoveDir Directories="$(PackageStagingDir)" />
+    <Copy SourceFiles="@(ModFile)" DestinationFolder="$(PackageStagingDir)/$(MSBuildProjectName)" />
+    <MakeDir Directories="$(PackageDir)" />
+    <ZipDirectory SourceDirectory="$(PackageStagingDir)" DestinationFile="$(PackageFile)" Overwrite="true" />
+    <Message Importance="high" Text="Packaged to $(PackageFile)" />
+  </Target>
+
+  <!-- Prepares the Steam Workshop upload: the content folder and, next to it, the item file for SteamCMD. -->
+  <Target Name="Workshop" DependsOnTargets="CollectModFiles">
+    <PropertyGroup>
+      <WorkshopSourceDir>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '../workshop'))</WorkshopSourceDir>
+      <WorkshopTemplate>$(WorkshopSourceDir)/item.vdf</WorkshopTemplate>
+      <WorkshopContentDir>$(MSBuildProjectDirectory)/bin/workshop/$(MSBuildProjectName)</WorkshopContentDir>
+      <WorkshopItemFile>$(WorkshopContentDir).vdf</WorkshopItemFile>
+      <WorkshopIdPattern>"publishedfileid"\s+"([0-9]+)"</WorkshopIdPattern>
+      <WorkshopTemplateText>$([System.IO.File]::ReadAllText('$(WorkshopTemplate)'))</WorkshopTemplateText>
+      <WorkshopId>$([System.Text.RegularExpressions.Regex]::Match($(WorkshopTemplateText), $(WorkshopIdPattern)).Groups[1].Value)</WorkshopId>
+      <UploadedText Condition="Exists('$(WorkshopItemFile)')">$([System.IO.File]::ReadAllText('$(WorkshopItemFile)'))</UploadedText>
+      <UploadedId>$([System.Text.RegularExpressions.Regex]::Match($(UploadedText), $(WorkshopIdPattern)).Groups[1].Value)</UploadedId>
+    </PropertyGroup>
+    <!-- SteamCMD writes the ID of a new item only into the generated file. Without it, the next upload would create a second item. -->
+    <Error Condition="'$(UploadedId)' != '' and '$(UploadedId)' != '0' and '$(UploadedId)' != '$(WorkshopId)'" Text="'$(WorkshopItemFile)' has the Workshop ID $(UploadedId), but '$(WorkshopTemplate)' has $(WorkshopId). Copy the right ID into the latter, or delete the former if its ID is wrong." />
+    <RemoveDir Directories="$(WorkshopContentDir)" />
+    <Copy SourceFiles="@(ModFile)" DestinationFolder="$(WorkshopContentDir)" />
+    <Exec Command="rsvg-convert &quot;$(WorkshopSourceDir)/thumbnail.svg&quot; -o &quot;$(WorkshopContentDir)/thumbnail.png&quot;" />
+    <PropertyGroup>
+      <WorkshopItemText>$(WorkshopTemplateText.Replace('{ContentDir}', '$(WorkshopContentDir)').Replace('{PreviewFile}', '$(WorkshopContentDir)/thumbnail.png'))</WorkshopItemText>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(WorkshopItemFile)" Lines="$([MSBuild]::Escape($(WorkshopItemText)))" Overwrite="true" />
+    <Message Importance="high" Text="Workshop item file: $(WorkshopItemFile)" />
+  </Target>
+</Project>

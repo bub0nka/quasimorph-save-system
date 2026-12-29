@@ -1,0 +1,23 @@
+<Project>
+  <!-- Machine-specific GameDir and PersistentDataDir; see README.md. -->
+  <Import Project="$(MSBuildThisFileDirectory)Directory.Build.local.props" Condition="Exists('$(MSBuildThisFileDirectory)Directory.Build.local.props')" />
+
+  <PropertyGroup>
+    <ManagedDir Condition="'$(ManagedDir)' == '' and '$(GameDir)' != ''">$(GameDir)/Quasimorph_Data/Managed</ManagedDir>
+  </PropertyGroup>
+
+  <!-- Linting, with the rules in .editorconfig. -->
+  <PropertyGroup>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Without the documentation file, the compiler does not report unused usings (IDE0005). -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Missing documentation comments are fine. -->
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- For the maximum line length, which the .NET SDK does not check. -->
+    <PackageReference Include="Roslynator.Formatting.Analyzers" Version="5.1.1" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
