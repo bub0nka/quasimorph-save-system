@@ -6,9 +6,10 @@
 	"previewfile"		"{PreviewFile}"
 	"visibility"		"2"
 	"title"		"Save System - Quicksave, Named Saves, Autosaves"
-	"description"		"Save and load when you choose: quicksave, quickload, any number of named saves, and autosaves.
+	"description"		"[h1]Save and load when you choose: quicksave, quickload, any number of named saves, and autosaves.[/h1]
 
-[b]Disclaimer:[/b] I am an experienced software developer, but new to Unity and modding. This entire project is vibecoded, with me only doing the design and testing. Feel free to report any issues with the current implementation here in the comments or on [url=https://github.com/bub0nka/quasimorph-save-system/issues]GitHub[/url].
+[h1]Disclaimer[/h1]
+I am an experienced software developer, but new to Unity and modding. This entire project is vibecoded, with me only doing the design and testing. Feel free to report any issues with the current implementation here in the comments or on [url=https://github.com/bub0nka/quasimorph-save-system/issues]GitHub[/url].
 
 Back up your save folder before using this mod. Developed with game version 1.1.625s. Translated in English and Russian.
 
