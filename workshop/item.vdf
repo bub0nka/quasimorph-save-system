@@ -4,7 +4,7 @@
 	"publishedfileid"		"3865870157"
 	"contentfolder"		"{ContentDir}"
 	"previewfile"		"{PreviewFile}"
-	"visibility"		"2"
+	"visibility"		"0"
 	"title"		"Save System - Quicksave, Named Saves, Autosaves"
 	"description"		"[h1]Save and load when you choose: quicksave, quickload, any number of named saves, and autosaves.[/h1]
 
