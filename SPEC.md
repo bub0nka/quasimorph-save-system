@@ -154,7 +154,7 @@ An autosave is made just before each of these events that is switched on in the 
 | Load | Load | Yes | Same steps as a [quickload](#quickload), including the load backup and the rollback |
 | Delete | Load | Yes | Removes the save for good. After the quicksave, the newest older one takes its place |
 
-- The save screen has a name field, filled with the automatic name. If that is taken, a number is added, such as "Ship (2)".
+- The save screen has a name field, filled with the automatic name. If that is taken, a number is added, such as "Orbit of Phobos (2)".
 - If a stored save has the entered name, ignoring case, it is highlighted and saving overwrites it. Clicking an entry enters its name. An empty name cannot be saved.
 - Creating and overwriting also update the game save, as a quicksave does.
 - Creating, overwriting and loading are allowed [when quicksave and quickload are](#when-allowed), except that the list may be open. Otherwise their buttons are disabled.
@@ -166,7 +166,7 @@ The automatic name says where the player was, in the game's language at the time
 
 - Mission: the station and the floor, such as "Rebus Sky City, Floor 1". A part without a text in the game is left out. If both are missing, the name is "Mission".
 - Station visit: the station.
-- Space mode: "Ship".
+- Space mode: the orbit, such as "Orbit of Phobos", or in a Bramfatura its name. These are the texts that the game shows above its list of stations. If the game has no text, the name is "Ship".
 
 The player can replace it when saving, with up to 40 characters. Angle brackets are removed, because the game's dialogs read them as formatting. A name can only be changed by overwriting the save.
 

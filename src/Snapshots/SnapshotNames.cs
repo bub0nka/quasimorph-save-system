@@ -12,13 +12,23 @@ namespace QM_SaveSystem
     {
       try
       {
-        return state.Get<DungeonGameMode>() != null ? DungeonName(state) : GameTexts.Get(Texts.Ship);
+        return state.Get<DungeonGameMode>() != null ? DungeonName(state) : SpaceName(state);
       }
       catch (Exception e)
       {
         Log.Error($"Could not find a name for the snapshot: {e}");
         return null;
       }
+    }
+
+    // The same texts as the caption of the game's list of stations.
+    private static string SpaceName(State state)
+    {
+      var travel = state.Get<TravelMetadata>();
+      var key = travel.IsInBramfatura
+        ? $"bramfatura.{Data.SpaceObjects.GetRecord(travel.CurrentSpaceObject)?.BramfaturaId}.name"
+        : $"spaceobject.{travel.CurrentSpaceObject}.orbitname";
+      return Translate(key) ?? GameTexts.Get(Texts.Ship);
     }
 
     private static string DungeonName(State state)

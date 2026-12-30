@@ -32,7 +32,7 @@ The mod QM_LockItemTransfer also uses F9 by default, so one press could both loc
 
 The pause menu has two new items, "Save game" and "Load game". Both work with the current campaign only. They are not in the main menu.
 
-- **Save game** creates a stored save. It suggests a name, such as "Ship" or the station and floor, which you can change (up to 40 characters). To overwrite a stored save, click it or enter its name, then confirm. There is no limit on the number of stored saves.
+- **Save game** creates a stored save. It suggests a name, such as "Orbit of Phobos" or the station and floor, which you can change (up to 40 characters). To overwrite a stored save, click it or enter its name, then confirm. There is no limit on the number of stored saves.
 - **Load game** lists stored saves, quicksaves and autosaves, newest first, and shows their total size. You can load or delete each of them, after a confirmation.
 
 Quicksaves are listed as Quicksave, Quicksave (2) and so on, and autosaves as Autosave, Autosave (2) and so on. The one without a number is the newest.
