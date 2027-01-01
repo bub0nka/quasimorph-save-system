@@ -77,6 +77,7 @@ Observed in game version 1.1.625s (Unity 6000.6, Mono). Recheck after game updat
 
 - `DungeonGameMode` and `SpaceGameMode` are created for each load and removed with the private `KillDungeon` and `KillSpaceMode` of `GameModeStateMachine`. Both do nothing if there is no such mode.
 - Set the mode's private `_finished` before a fade that ends it. Otherwise it keeps processing turns and can end the raid during the fade.
+- Hide the HUD with `UI.HideAll` before a dungeon is removed, as `DungeonGameMode.FinishGame` does. The slots of its vest panel come from `UI.Pools.ItemSlots`, which all containers share. If they are on screen when the HUD is destroyed, they return to the pool broken and later appear as dead squares in any container.
 - Dungeon scenarios stay `IsRunning` for the whole mission, so the flag does not show that a cutscene is playing. Check for open screens instead.
 - Unity silently abandons a coroutine when a nested one throws. Run load code through `SafeCoroutine`, which catches exceptions.
 - A `NullReferenceException` in `Spaceship.Update` after loading into space is a bug of the game and appears without this mod.

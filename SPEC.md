@@ -97,7 +97,7 @@ Quicksaving also updates the game save, just as save and quit does.
 If there is no `quick/` but there are older quicksaves, the newest of them becomes the quicksave. This happens after the quicksave was deleted, or after a crash while one was written.
 
 1. Validate the active slot's quicksave: it exists, matches its manifest, and its save version matches the game. If not, notify and leave the running game untouched.
-2. Close the inventory if it is open. Stop the running mode from acting, fade to black and remove it.
+2. Close the inventory if it is open, and on a mission or station visit also hide the HUD. Stop the running mode from acting, fade to black and remove it.
 3. Store the load backup, then replace the active slot's files with the snapshot's. Files not in the snapshot are removed.
 4. Load the campaign slot through the game's own load path, as a game save and not as a game autosave.
 

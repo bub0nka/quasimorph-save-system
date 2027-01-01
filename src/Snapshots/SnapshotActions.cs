@@ -202,6 +202,9 @@ namespace QM_SaveSystem
       var space = state.Get<SpaceGameMode>();
       if (dungeon != null)
       {
+        // The HUD shows the vest in slots from a pool that all containers share. Slots that are on screen
+        // when the HUD is destroyed still return to the pool, but no longer work.
+        UI.HideAll();
         _game.MarkFinished(dungeon);
       }
       if (space != null)
