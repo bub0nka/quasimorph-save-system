@@ -5,6 +5,9 @@
 	"contentfolder"		"{ContentDir}"
 	"previewfile"		"{PreviewFile}"
 	"visibility"		"0"
+	"changenote"		"1.0.2
+- Fixed dead inventory squares: after loading a save during a mission, random squares in any container could stop working until the game was restarted.
+- Saves are not affected."
 	"title"		"Save System - Quicksave, Named Saves, Autosaves"
 	"description"		"[h1]Save and load when you choose: quicksave, quickload, any number of named saves, and autosaves.[/h1]
 

@@ -104,7 +104,7 @@ Observed in game version 1.1.625s (Unity 6000.6, Mono). Recheck after game updat
 
 ### Publishing to the Steam Workshop
 
-QM_SaveSystem is uploaded with SteamCMD from the files that the `Workshop` target prepares, which needs `rsvg-convert` for the picture. The page is defined in `workshop/`, and each upload overwrites it. Keep `publishedfileid` in `item.vdf`: without it, an upload creates a second item. `visibility` is also set by each upload: `2` is only the author, `0` is everyone. SteamCMD has no key for tags.
+QM_SaveSystem is uploaded with SteamCMD from the files that the `Workshop` target prepares, which needs `rsvg-convert` for the picture. The page is defined in `workshop/`, and each upload overwrites it. Keep `publishedfileid` in `item.vdf`: without it, an upload creates a second item. `visibility` is also set by each upload: `2` is only the author, `0` is everyone. SteamCMD has no key for tags. Before each upload, write the changes of the version into `changenote`, without double quotes: without it, the entry in the change notes is empty.
 
 The game also has console commands for it. Not tried yet; described here from its code. The console must be enabled, for example by the Workshop mod DeveloperConsoleMod.
 
